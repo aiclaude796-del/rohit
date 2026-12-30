@@ -1,0 +1,1479 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>হ্যাপি নিউ ইয়ার ২০২৭! 🎉 শুভ নববর্ষের সারপ্রাইজ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri & Galada -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(160deg, #0b0f2a 0%, #1a103c 55%, #0f172a 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .font-display {
+            font-family: 'Galada', 'Hind Siliguri', cursive;
+        }
+
+        /* Twinkling Night Sky Stars */
+        #stars-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: #fde047;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: twinkle var(--dur, 3s) ease-in-out infinite;
+            animation-delay: var(--del, 0s);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.4); box-shadow: 0 0 8px rgba(253, 224, 71, 0.9); }
+        }
+
+        /* Fullscreen Canvas for Confetti & Fireworks */
+        #fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 35;
+        }
+
+        /* Step Screens: Strictly one visible at a time */
+        .step-screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(16px) scale(0.98);
+            transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .step-screen.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* ============================
+           GLOBAL: Center Chubby Cat Popup (~3.2s hold)
+           ============================ */
+        #cat-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -180vh) scale(0.45) rotate(-8deg);
+            z-index: 90;
+            pointer-events: none;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+        }
+
+        #cat-popup.show {
+            transform: translate(-50%, -50%) scale(1) rotate(0deg);
+            opacity: 1;
+        }
+
+        #cat-popup.hop-away {
+            transform: translate(115vw, -55%) scale(0.55) rotate(18deg);
+            opacity: 0;
+            transition: transform 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19), opacity 0.35s ease;
+        }
+
+        .cat-heart-eye {
+            animation: heartBeat 0.65s ease-in-out infinite alternate;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.24); }
+        }
+
+        /* ============================
+           STEP 1: 4 Glossy SVG Floating Balloons
+           ============================ */
+        .balloon-slot {
+            position: relative;
+            width: 100%;
+            min-height: 155px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .balloon-btn {
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: floatBalloon var(--dur, 3.6s) ease-in-out infinite;
+            animation-delay: var(--del, 0s);
+            transition: transform 0.2s ease, opacity 0.25s ease;
+            user-select: none;
+        }
+
+        .balloon-btn:hover { transform: scale(1.08); }
+
+        @keyframes floatBalloon {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-14px) rotate(3deg); }
+        }
+
+        .balloon-btn.popped {
+            animation: popOut 0.26s ease-out forwards !important;
+            pointer-events: none;
+        }
+
+        @keyframes popOut {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.7; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* In-place floating mini message badge */
+        .mini-wish-badge {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.7);
+            opacity: 0;
+            pointer-events: none;
+            white-space: nowrap;
+            padding: 0.55rem 0.9rem;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(253, 224, 71, 0.65);
+            color: #fef08a;
+            font-weight: 700;
+            font-size: 0.85rem;
+            box-shadow: 0 0 20px rgba(253, 224, 71, 0.45);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+        }
+
+        .mini-wish-badge.active-float {
+            opacity: 1;
+            transform: translate(-50%, -85%) scale(1);
+            animation: gentleHover 3.5s ease-in-out forwards;
+        }
+
+        @keyframes gentleHover {
+            0% { opacity: 0; transform: translate(-50%, -30%) scale(0.75); }
+            15% { opacity: 1; transform: translate(-50%, -65%) scale(1.04); }
+            80% { opacity: 1; transform: translate(-50%, -95%) scale(1); }
+            100% { opacity: 0.65; transform: translate(-50%, -105%) scale(0.95); }
+        }
+
+        /* ============================
+           STEP 2: Cake & Blowable Candles
+           ============================ */
+        .candle-group {
+            cursor: pointer;
+        }
+
+        .flame {
+            transform-origin: center bottom;
+            animation: flicker 0.5s ease-in-out infinite alternate;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .flame.out {
+            opacity: 0;
+            transform: scale(0);
+            animation: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: scaleY(1) rotate(-3deg); opacity: 0.92; }
+            100% { transform: scaleY(1.22) rotate(3deg); opacity: 1; }
+        }
+
+        .smoke-puff {
+            opacity: 0;
+            transform: translateY(0) scale(0.5);
+        }
+
+        .smoke-puff.puffing {
+            animation: smokeRise 1.25s ease-out forwards;
+        }
+
+        @keyframes smokeRise {
+            0% { opacity: 0.85; transform: translateY(0) scale(0.6); }
+            100% { opacity: 0; transform: translateY(-48px) scale(2); }
+        }
+
+        /* ============================
+           STEP 3: Red Velvet Curtains
+           ============================ */
+        .curtain-stage {
+            position: relative;
+            width: 100%;
+            max-width: 720px;
+            min-height: 430px;
+            border-radius: 24px;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #2e1065 0%, #0b0f2a 85%);
+            border: 2px solid rgba(253, 224, 71, 0.6);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .curtain-panel {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50.5%;
+            z-index: 25;
+            background: repeating-linear-gradient(
+                90deg,
+                #7f1d1d 0px,
+                #991b1b 16px,
+                #b91c1c 28px,
+                #7f1d1d 44px
+            );
+            box-shadow: inset 0 0 38px rgba(0, 0, 0, 0.65);
+            transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            align-items: center;
+        }
+
+        .curtain-left { left: 0; border-right: 4px solid #fbbf24; justify-content: flex-end; }
+        .curtain-right { right: 0; border-left: 4px solid #fbbf24; justify-content: flex-start; }
+
+        .curtain-open .curtain-left { transform: translateX(-93%); }
+        .curtain-open .curtain-right { transform: translateX(93%); }
+
+        .curtain-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 26;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.22);
+            transition: opacity 0.4s ease;
+        }
+
+        .curtain-overlay.hidden-overlay {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .glow-gold {
+            text-shadow: 0 0 20px rgba(253, 224, 71, 0.9), 0 0 42px rgba(236, 72, 153, 0.6);
+        }
+
+        .glow-btn {
+            box-shadow: 0 0 22px rgba(253, 224, 71, 0.55), 0 0 40px rgba(236, 72, 153, 0.35);
+            animation: pulseGlow 2.1s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 18px rgba(253, 224, 71, 0.45), 0 0 32px rgba(236, 72, 153, 0.25); }
+            50% { box-shadow: 0 0 28px rgba(253, 224, 71, 0.85), 0 0 50px rgba(236, 72, 153, 0.5); }
+        }
+
+        /* ============================
+           STEP 4: Polaroid Scratch Cards
+           ============================ */
+        .polaroid-card {
+            background: #ffffff;
+            padding: 10px 10px 26px 10px;
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+            position: relative;
+        }
+
+        .scratch-area {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #1e293b;
+        }
+
+        .scratch-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            cursor: crosshair;
+            z-index: 10;
+            transition: opacity 0.55s ease;
+        }
+
+        .scratch-canvas.revealed {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ============================
+           STEP 5: Peaceful Cream Parchment Letter
+           ============================ */
+        .letter-paper {
+            background: linear-gradient(155deg, #fffdf5 0%, #fef3c7 100%);
+            color: #1e293b;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 0 2.5px rgba(251, 191, 36, 0.7);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-3 sm:p-6">
+
+    <!-- Twinkling Starry Sky -->
+    <div id="stars-container"></div>
+
+    <!-- Fireworks & Confetti Canvas -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Global Center Chubby Cat Popup -->
+    <div id="cat-popup">
+        <div class="relative mb-2 px-5 py-2.5 rounded-2xl bg-white text-slate-900 font-bold text-base sm:text-lg shadow-2xl border-2 border-pink-400 text-center max-w-[270px]">
+            <span id="cat-popup-text">ওলে বাবালে! দারুণ তো! ❤️</span>
+            <div class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-r-2 border-b-2 border-pink-400 rotate-45"></div>
+        </div>
+        <!-- Fluffy Round SVG Chubby Cat with Animated Heart Eyes -->
+        <svg width="142" height="132" viewBox="0 0 140 130" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-2xl">
+            <path d="M32 46 L22 14 L56 32 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M34 38 L29 22 L46 31 Z" fill="#fda4af"/>
+            <path d="M108 46 L118 14 L84 32 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M106 38 L111 22 L94 31 Z" fill="#fda4af"/>
+            <ellipse cx="70" cy="74" rx="52" ry="44" fill="#fef3c7" stroke="#f59e0b" stroke-width="3.5"/>
+            <ellipse cx="32" cy="80" rx="14" ry="10" fill="#fde68a"/>
+            <ellipse cx="108" cy="80" rx="14" ry="10" fill="#fde68a"/>
+            <ellipse cx="38" cy="82" rx="9" ry="5" fill="#fb7185" opacity="0.6"/>
+            <ellipse cx="102" cy="82" rx="9" ry="5" fill="#fb7185" opacity="0.6"/>
+            <path d="M62 34 L62 44 M70 32 L70 45 M78 34 L78 44" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+            <g class="cat-heart-eye" style="transform-origin: 48px 66px;">
+                <path d="M48 72 C48 72 39 66 39 60 C39 56.5 42 54 45 54 C46.8 54 48 55.2 48 56.5 C48 55.2 49.2 54 51 54 C54 54 57 56.5 57 60 C57 66 48 72 48 72 Z" fill="#e11d48"/>
+            </g>
+            <g class="cat-heart-eye" style="transform-origin: 92px 66px;">
+                <path d="M92 72 C92 72 83 66 83 60 C83 56.5 86 54 89 54 C90.8 54 92 55.2 92 56.5 C92 55.2 93.2 54 95 54 C98 54 101 56.5 101 60 C101 66 92 72 92 72 Z" fill="#e11d48"/>
+            </g>
+            <path d="M66 76 L74 76 L70 81 Z" fill="#f43f5e"/>
+            <path d="M60 83 Q65 89 70 81 Q75 89 80 83" stroke="#78350f" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M26 74 L14 71 M26 80 L13 82 M114 74 L126 71 M114 80 L127 82" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="48" cy="112" rx="11" ry="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+            <ellipse cx="92" cy="112" rx="11" ry="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+        </svg>
+    </div>
+
+    <!-- Top-Right Utility Buttons -->
+    <div class="fixed top-3 left-3 right-3 sm:top-5 sm:left-5 sm:right-5 z-50 flex items-center justify-end gap-2 pointer-events-none">
+        <button id="open-custom-btn" class="pointer-events-auto px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold shadow-lg flex items-center gap-1.5 transition-all active:scale-95">
+            <span>কাস্টমাইজ করো ✏️</span>
+        </button>
+        <button id="sound-toggle-btn" class="pointer-events-auto px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold shadow-lg flex items-center gap-1.5 transition-all active:scale-95">
+            <span id="sound-icon">🔊</span>
+            <span id="sound-label" class="hidden sm:inline">সাউন্ড চালু</span>
+        </button>
+    </div>
+
+    <!-- Main App Container -->
+    <main class="w-full max-w-3xl mx-auto flex flex-col items-center justify-center py-16 sm:py-10 relative z-10">
+
+        <!-- ================================================
+             STEP 1: Pop 4 Floating Balloons (NO bottom list!)
+             ================================================ -->
+        <section id="step-1" class="step-screen active flex-col items-center text-center px-2">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-xs sm:text-sm font-medium mb-4">
+                <span>✨</span> শুভ নববর্ষ ২০২৭ <span>✨</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-bold text-white leading-snug mb-2">
+                একটা ছোট্ট সারপ্রাইজ! একে একে ৪টি বেলুন ফাটাও 🎈
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base mb-8">
+                ফাটানো হয়েছে: <span id="pop-count" class="text-amber-300 font-bold">০</span> / ৪ টি
+            </p>
+
+            <!-- 4 Glossy SVG Floating Balloons with in-place wish badge -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-4 w-full max-w-xl justify-items-center items-center">
+                <!-- Balloon 1: Red -->
+                <div class="balloon-slot">
+                    <button class="balloon-btn" data-idx="0" style="--dur: 3.4s; --del: 0s;" aria-label="বেলুন ১">
+                        <svg width="86" height="145" viewBox="0 0 90 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-xl">
+                            <defs>
+                                <radialGradient id="bRed" cx="35%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#fca5a5"/>
+                                    <stop offset="55%" stop-color="#ef4444"/>
+                                    <stop offset="100%" stop-color="#991b1b"/>
+                                </radialGradient>
+                            </defs>
+                            <path d="M45 104 Q40 120 46 134 T44 148" stroke="rgba(255,255,255,0.55)" stroke-width="2" fill="none"/>
+                            <path d="M40 100 L50 100 L45 92 Z" fill="#b91c1c"/>
+                            <ellipse cx="45" cy="52" rx="37" ry="44" fill="url(#bRed)"/>
+                            <ellipse cx="30" cy="34" rx="8" ry="15" transform="rotate(-22 30 34)" fill="rgba(255,255,255,0.45)"/>
+                        </svg>
+                    </button>
+                    <div id="wish-badge-0" class="mini-wish-badge">সুস্বাস্থ্য ও হাসি! 😊</div>
+                </div>
+
+                <!-- Balloon 2: Gold -->
+                <div class="balloon-slot">
+                    <button class="balloon-btn" data-idx="1" style="--dur: 3.9s; --del: 0.3s;" aria-label="বেলুন ২">
+                        <svg width="86" height="145" viewBox="0 0 90 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-xl">
+                            <defs>
+                                <radialGradient id="bGold" cx="35%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="55%" stop-color="#f59e0b"/>
+                                    <stop offset="100%" stop-color="#b45309"/>
+                                </radialGradient>
+                            </defs>
+                            <path d="M45 104 Q50 120 44 134 T46 148" stroke="rgba(255,255,255,0.55)" stroke-width="2" fill="none"/>
+                            <path d="M40 100 L50 100 L45 92 Z" fill="#d97706"/>
+                            <ellipse cx="45" cy="52" rx="37" ry="44" fill="url(#bGold)"/>
+                            <ellipse cx="30" cy="34" rx="8" ry="15" transform="rotate(-22 30 34)" fill="rgba(255,255,255,0.5)"/>
+                        </svg>
+                    </button>
+                    <div id="wish-badge-1" class="mini-wish-badge">স্বপ্ন পূরণ হোক! ✨</div>
+                </div>
+
+                <!-- Balloon 3: Blue -->
+                <div class="balloon-slot">
+                    <button class="balloon-btn" data-idx="2" style="--dur: 4.1s; --del: 0.6s;" aria-label="বেলুন ৩">
+                        <svg width="86" height="145" viewBox="0 0 90 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-xl">
+                            <defs>
+                                <radialGradient id="bBlue" cx="35%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#bfdbfe"/>
+                                    <stop offset="55%" stop-color="#3b82f6"/>
+                                    <stop offset="100%" stop-color="#1d4ed8"/>
+                                </radialGradient>
+                            </defs>
+                            <path d="M45 104 Q39 120 46 134 T44 148" stroke="rgba(255,255,255,0.55)" stroke-width="2" fill="none"/>
+                            <path d="M40 100 L50 100 L45 92 Z" fill="#2563eb"/>
+                            <ellipse cx="45" cy="52" rx="37" ry="44" fill="url(#bBlue)"/>
+                            <ellipse cx="30" cy="34" rx="8" ry="15" transform="rotate(-22 30 34)" fill="rgba(255,255,255,0.45)"/>
+                        </svg>
+                    </button>
+                    <div id="wish-badge-2" class="mini-wish-badge">টেনশন একদম নয়! 😎</div>
+                </div>
+
+                <!-- Balloon 4: Purple -->
+                <div class="balloon-slot">
+                    <button class="balloon-btn" data-idx="3" style="--dur: 3.7s; --del: 0.2s;" aria-label="বেলুন ৪">
+                        <svg width="86" height="145" viewBox="0 0 90 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-xl">
+                            <defs>
+                                <radialGradient id="bPurple" cx="35%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#e9d5ff"/>
+                                    <stop offset="55%" stop-color="#a855f7"/>
+                                    <stop offset="100%" stop-color="#6b21a8"/>
+                                </radialGradient>
+                            </defs>
+                            <path d="M45 104 Q51 120 44 134 T46 148" stroke="rgba(255,255,255,0.55)" stroke-width="2" fill="none"/>
+                            <path d="M40 100 L50 100 L45 92 Z" fill="#7e22ce"/>
+                            <ellipse cx="45" cy="52" rx="37" ry="44" fill="url(#bPurple)"/>
+                            <ellipse cx="30" cy="34" rx="8" ry="15" transform="rotate(-22 30 34)" fill="rgba(255,255,255,0.45)"/>
+                        </svg>
+                    </button>
+                    <div id="wish-badge-3" class="mini-wish-badge">অনেক অনেক আনন্দ! 🎉</div>
+                </div>
+            </div>
+
+            <!-- Next Step Button (appears after all 4 balloons are popped; user clicks when ready) -->
+            <div id="step-1-next" class="mt-8 opacity-0 pointer-events-none translate-y-3 transition-all duration-500">
+                <button onclick="goToStep(2)" class="glow-btn px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-300 via-pink-400 to-purple-500 text-slate-950 font-bold text-base sm:text-lg hover:scale-105 active:scale-95 transition-all">
+                    পরের ধাপে যাও 🎂
+                </button>
+            </div>
+        </section>
+
+        <!-- ================================================
+             STEP 2: New Year Cake & Blowable Candles
+             ================================================ -->
+        <section id="step-2" class="step-screen flex-col items-center text-center px-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-amber-200 leading-snug mb-2">
+                উইশ করে মোমবাতিগুলোতে ট্যাপ করে নেভাও! 🕯️
+            </h2>
+            <p id="cake-status" class="text-slate-300 text-sm sm:text-base mb-6">
+                একটি একটি করে ৩টি মোমবাতি নেভাও (<span id="candle-count" class="text-amber-300 font-bold">০</span> / ৩)
+            </p>
+
+            <div class="p-6 rounded-3xl bg-slate-900/55 border border-amber-400/35 shadow-2xl backdrop-blur-sm">
+                <svg width="260" height="215" viewBox="0 0 260 215" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-2xl max-w-full h-auto">
+                    <!-- Candle 1 -->
+                    <g class="candle-group" data-candle="0">
+                        <circle class="smoke-puff" cx="85" cy="40" r="6" fill="#cbd5e1"/>
+                        <rect x="81" y="54" width="8" height="34" rx="3" fill="#f472b6"/>
+                        <path class="flame" d="M85 30 C93 41 91 52 85 52 C79 52 77 41 85 30 Z" fill="#fde047" stroke="#f97316" stroke-width="1.5"/>
+                        <rect x="65" y="18" width="40" height="72" fill="transparent"/>
+                    </g>
+
+                    <!-- Candle 2 -->
+                    <g class="candle-group" data-candle="1">
+                        <circle class="smoke-puff" cx="130" cy="34" r="7" fill="#e2e8f0"/>
+                        <rect x="126" y="48" width="8" height="40" rx="3" fill="#34d399"/>
+                        <path class="flame" d="M130 24 C138 35 136 46 130 46 C124 46 122 35 130 24 Z" fill="#fde047" stroke="#f97316" stroke-width="1.5"/>
+                        <rect x="110" y="12" width="40" height="78" fill="transparent"/>
+                    </g>
+
+                    <!-- Candle 3 -->
+                    <g class="candle-group" data-candle="2">
+                        <circle class="smoke-puff" cx="175" cy="40" r="6" fill="#cbd5e1"/>
+                        <rect x="171" y="54" width="8" height="34" rx="3" fill="#60a5fa"/>
+                        <path class="flame" d="M175 30 C183 41 181 52 175 52 C169 52 167 41 175 30 Z" fill="#fde047" stroke="#f97316" stroke-width="1.5"/>
+                        <rect x="155" y="18" width="40" height="72" fill="transparent"/>
+                    </g>
+
+                    <!-- Cake Plate -->
+                    <ellipse cx="130" cy="188" rx="108" ry="15" fill="#cbd5e1"/>
+                    <ellipse cx="130" cy="184" rx="98" ry="10" fill="#f8fafc"/>
+
+                    <!-- Bottom Tier -->
+                    <rect x="46" y="128" width="168" height="56" rx="14" fill="#7e22ce"/>
+                    <path d="M46 142 Q67 156 88 142 Q109 156 130 142 Q151 156 172 142 Q193 156 214 142 L214 128 L46 128 Z" fill="#f472b6"/>
+                    <text x="130" y="168" text-anchor="middle" fill="#fde047" font-size="20" font-weight="bold" font-family="Hind Siliguri, sans-serif">২০২৭</text>
+
+                    <!-- Top Tier -->
+                    <rect x="68" y="86" width="124" height="46" rx="11" fill="#ec4899"/>
+                    <path d="M68 98 Q84 110 99 98 Q115 110 130 98 Q145 110 161 98 Q176 110 192 98 L192 86 L68 86 Z" fill="#fef3c7"/>
+                    <circle cx="88" cy="92" r="2.8" fill="#fde047"/>
+                    <circle cx="115" cy="94" r="2.8" fill="#34d399"/>
+                    <circle cx="145" cy="93" r="2.8" fill="#60a5fa"/>
+                    <circle cx="172" cy="94" r="2.8" fill="#fde047"/>
+                </svg>
+            </div>
+
+            <div id="step-2-next" class="mt-7 opacity-0 pointer-events-none translate-y-3 transition-all duration-500">
+                <button onclick="goToStep(3)" class="glow-btn px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-300 to-orange-400 text-slate-950 font-bold text-base sm:text-lg hover:scale-105 active:scale-95 transition-all">
+                    পর্দা সরাও ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- ================================================
+             STEP 3: Red Velvet Curtains & Grand Celebration
+             ================================================ -->
+        <section id="step-3" class="step-screen flex-col items-center text-center px-2">
+            <div id="curtain-stage" class="curtain-stage flex flex-col items-center justify-center p-6 sm:p-10">
+                <!-- Behind Curtain Content -->
+                <div class="relative z-10 flex flex-col items-center justify-center py-6">
+                    <div class="text-5xl sm:text-6xl mb-4 animate-bounce">🎉🥳🎆</div>
+                    <h2 class="font-display glow-gold text-4xl sm:text-6xl text-amber-300 leading-tight mb-4">
+                        হ্যাপি নিউ ইয়ার ২০২৭!
+                    </h2>
+                    <p class="text-pink-100 text-base sm:text-xl font-medium max-w-md mb-8 leading-relaxed">
+                        নতুন বছর তোমার জীবনে বয়ে আনুক অফুরন্ত আনন্দ, শান্তি, ভালোবাসা আর সাফল্য!
+                    </p>
+                    <button onclick="goToStep(4)" class="glow-btn px-8 py-3.5 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-amber-400 text-white font-bold text-base sm:text-lg hover:scale-105 active:scale-95 transition-all">
+                        তোমার জন্য ৪টি সারপ্রাইজ ছবি 📸
+                    </button>
+                </div>
+
+                <!-- Crimson Velvet Curtains -->
+                <div class="curtain-panel curtain-left">
+                    <div class="w-4 h-24 rounded-l-full bg-amber-400 shadow-lg"></div>
+                </div>
+                <div class="curtain-panel curtain-right">
+                    <div class="w-4 h-24 rounded-r-full bg-amber-400 shadow-lg"></div>
+                </div>
+
+                <!-- Curtain Center Prompt -->
+                <div id="curtain-overlay" class="curtain-overlay">
+                    <button id="open-curtain-btn" class="glow-btn px-7 py-4 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-slate-950 font-bold text-base sm:text-xl shadow-2xl hover:scale-105 active:scale-95 transition-all">
+                        পর্দাটা সরাতে এখানে ট্যাপ করো ✨
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================
+             STEP 4: 4 Interactive Polaroid Scratch Cards
+             ================================================ -->
+        <section id="step-4" class="step-screen flex-col items-center text-center px-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-white leading-snug mb-2">
+                আঙুল বা মাউস দিয়ে ঘষে ঘষে ছবিগুলো দেখো! ✨
+            </h2>
+            <p class="text-slate-300 text-xs sm:text-sm mb-5">
+                ছবিগুলো ফুটে উঠলে ক্লিক করে বড় করে দেখতে পারবে!
+            </p>
+
+            <!-- 2x2 Responsive Grid -->
+            <div id="scratch-grid" class="grid grid-cols-2 gap-4 sm:gap-5 w-full max-w-lg mb-6">
+                <!-- Cards injected via JS -->
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="reveal-all-btn" class="px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-xs sm:text-sm transition-all active:scale-95">
+                    সব ছবি একসাথে দেখাও 👀
+                </button>
+                <button onclick="goToStep(5)" class="glow-btn px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-300 via-pink-400 to-purple-500 text-slate-950 font-bold text-base sm:text-lg hover:scale-105 active:scale-95 transition-all">
+                    শেষের চিঠিটা পড়ো 💌
+                </button>
+            </div>
+        </section>
+
+        <!-- ================================================
+             STEP 5: Peaceful Warm Bengali Letter (NO BGM!)
+             ================================================ -->
+        <section id="step-5" class="step-screen flex-col items-center px-2">
+            <div class="letter-paper w-full max-w-xl rounded-3xl p-6 sm:p-10 text-left relative overflow-hidden">
+                <!-- Subtle cute corner cat doodles -->
+                <span class="absolute top-3 left-4 text-2xl opacity-35 select-none pointer-events-none">🐾</span>
+                <span class="absolute bottom-3 right-4 text-2xl opacity-35 select-none pointer-events-none">🐱</span>
+
+                <div class="text-center mb-5">
+                    <span class="inline-block px-4 py-1 rounded-full bg-amber-200/80 text-amber-900 font-semibold text-xs sm:text-sm">
+                        নতুন বছরের চিঠি 💌
+                    </span>
+                </div>
+
+                <h3 class="text-xl sm:text-2xl font-bold text-rose-700 mb-4">
+                    প্রিয় <span id="letter-friend-name">বন্ধু</span>,
+                </h3>
+
+                <p id="letter-body" class="text-slate-800 text-base sm:text-lg leading-relaxed whitespace-pre-line mb-7 font-medium">
+নতুন বছর ২০২৭-এর অনেক অনেক শুভেচ্ছা! 🎉
+
+গত বছরে যা কিছু খারাপ বা মন খারাপের ছিল, সব ভুলে যা। কোনো কিছু নিয়ে একদম টেনশন করবি না, কোনো চিন্তা করিস না! এই নতুন বছরটা তোর জীবনের সবচেয়ে ভালো বছর হবে—পড়াশোনা, কাজ, স্বপ্ন সবকিছু দারুণ যাবে।
+
+আর হ্যাঁ, একটা জরুরি কথা—এই বছর তোর কাছ থেকে কিন্তু বেশি করে বিরিয়ানির ট্রিট চাই! ভালো থাকিস, সুস্থ থাকিস, আর সবসময় এভাবেই হাসিখুশি থাকিস। আমরা সবসময় তোর পাশে আছি! ❤️
+                </p>
+
+                <div class="text-right text-slate-900 font-bold text-base sm:text-lg">
+                    ইতি,<br>
+                    <span id="letter-sender-name" class="text-rose-700">তোর প্রিয় বন্ধু 😊</span>
+                </div>
+            </div>
+
+            <button onclick="replayAll()" class="mt-8 px-7 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-sm sm:text-base shadow-lg transition-all active:scale-95">
+                আবার প্রথম থেকে দেখো 🔄
+            </button>
+        </section>
+    </main>
+
+    <!-- Lightbox Modal for Zoomed Photos -->
+    <div id="photo-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" onclick="closePhotoModal()">
+        <div class="relative max-w-md w-full bg-white p-3 rounded-2xl shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closePhotoModal()" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-rose-500 text-white font-bold shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+                ✕
+            </button>
+            <img id="modal-img" src="" alt="স্মৃতি" class="w-full max-h-[75vh] object-contain rounded-xl bg-slate-100">
+        </div>
+    </div>
+
+    <!-- Customize Modal -->
+    <div id="custom-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" onclick="closeCustomModal()">
+        <div class="w-full max-w-md bg-slate-900 border border-amber-400/40 rounded-3xl p-6 text-white shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-amber-300">কাস্টমাইজ করো ✏️</h3>
+                <button onclick="closeCustomModal()" class="text-slate-400 hover:text-white text-xl font-bold">✕</button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm text-slate-300 mb-1">বন্ধুর নাম</label>
+                    <input id="cust-friend" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-amber-400" placeholder="যেমন: রাহুল">
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-300 mb-1">তোমার নাম</label>
+                    <input id="cust-sender" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-amber-400" placeholder="যেমন: তানভীর">
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-300 mb-1">বাংলা চিঠির লেখা</label>
+                    <textarea id="cust-letter" rows="6" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-amber-400 text-sm"></textarea>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 mt-6">
+                <button onclick="closeCustomModal()" class="px-5 py-2.5 rounded-full bg-slate-800 text-slate-300 font-semibold text-sm">বাতিল</button>
+                <button onclick="saveCustomizations()" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-300 to-pink-400 text-slate-950 font-bold text-sm">সেভ করো</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ===================================================
+           0. Global State & Constants
+           =================================================== */
+        const PHOTO_URLS = [
+            'https://i.postimg.cc/4mD584sH/IMG-20250604-WA0005.jpg',
+            'https://i.postimg.cc/MvCDsZqv/IMG-20260325-214159-759.jpg',
+            'https://i.postimg.cc/xXLPBr1d/IMG-20260325-WA0006.jpg',
+            'https://i.postimg.cc/tYWP43QD/IMG-20250604-WA0009.jpg'
+        ];
+
+        const BN_DIGITS = ['০', '১', '২', '৩', '৪'];
+        let soundEnabled = true;
+        let audioCtx = null;
+        let bgmInterval = null;
+        let bgmMasterGain = null;
+        let bgmBar = 0;
+
+        /* ===================================================
+           1. Safe Web Audio API Sound Engine (try/catch)
+           =================================================== */
+        function ensureAudio() {
+            if (!soundEnabled) return null;
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+                return audioCtx;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function playPopSound() {
+            try {
+                const ctx = ensureAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(340, now);
+                osc.frequency.exponentialRampToValueAtTime(55, now + 0.085);
+                gain.gain.setValueAtTime(0.35, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            } catch (e) {}
+        }
+
+        function playCandleWhoosh() {
+            try {
+                const ctx = ensureAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const dur = 0.35;
+                const bufSize = Math.floor(ctx.sampleRate * dur);
+                const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+                const noise = ctx.createBufferSource();
+                noise.buffer = buffer;
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(950, now);
+                filter.frequency.exponentialRampToValueAtTime(220, now + dur);
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(0.01, now);
+                gain.gain.linearRampToValueAtTime(0.24, now + 0.06);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                noise.start(now);
+            } catch (e) {}
+        }
+
+        function playCurtainWhoosh() {
+            try {
+                const ctx = ensureAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const dur = 0.75;
+                const bufSize = Math.floor(ctx.sampleRate * dur);
+                const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+                const noise = ctx.createBufferSource();
+                noise.buffer = buffer;
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(300, now);
+                filter.frequency.exponentialRampToValueAtTime(1100, now + 0.35);
+                filter.frequency.exponentialRampToValueAtTime(350, now + dur);
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(0.01, now);
+                gain.gain.linearRampToValueAtTime(0.2, now + 0.25);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                noise.start(now);
+            } catch (e) {}
+        }
+
+        function playChimeSound() {
+            try {
+                const ctx = ensureAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                [659.25, 987.77, 1318.5].forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.07);
+                    g.gain.setValueAtTime(0.11, now + i * 0.07);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.55 + i * 0.07);
+                    osc.connect(g);
+                    g.connect(ctx.destination);
+                    osc.start(now + i * 0.07);
+                    osc.stop(now + 0.6 + i * 0.07);
+                });
+            } catch (e) {}
+        }
+
+        // Rich, Uplifting Festive New Year Celebration BGM (ONLY Step 3)
+        // Chord progression: C major -> G major -> A minor -> F major
+        const bgmChords = [
+            [261.63, 329.63, 392.00, 523.25], // C
+            [196.00, 246.94, 293.66, 392.00], // G
+            [220.00, 261.63, 329.63, 440.00], // Am
+            [174.61, 220.00, 261.63, 349.23]  // F
+        ];
+        // Joyful chime melody inspired by festive New Year bells
+        const bgmMelody = [
+            [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25],
+            [587.33, 783.99, 987.77, 783.99, 659.25, 587.33],
+            [523.25, 659.25, 880.00, 659.25, 523.25, 440.00],
+            [523.25, 698.46, 880.00, 1046.50, 880.00, 698.46]
+        ];
+
+        function startBGM() {
+            if (!soundEnabled || bgmInterval) return;
+            try {
+                const ctx = ensureAudio();
+                if (!ctx) return;
+                if (!bgmMasterGain) {
+                    bgmMasterGain = ctx.createGain();
+                    bgmMasterGain.connect(ctx.destination);
+                }
+                const now = ctx.currentTime;
+                bgmMasterGain.gain.cancelScheduledValues(now);
+                bgmMasterGain.gain.setValueAtTime(0.01, now);
+                bgmMasterGain.gain.linearRampToValueAtTime(1.0, now + 0.7);
+
+                function playBar() {
+                    if (!soundEnabled || !bgmMasterGain) return;
+                    try {
+                        const t = ctx.currentTime;
+                        const chordIdx = bgmBar % bgmChords.length;
+                        const chord = bgmChords[chordIdx];
+
+                        // Warm low-pass filtered pad chord
+                        const lpFilter = ctx.createBiquadFilter();
+                        lpFilter.type = 'lowpass';
+                        lpFilter.frequency.setValueAtTime(1100, t);
+                        lpFilter.connect(bgmMasterGain);
+
+                        chord.forEach(freq => {
+                            const osc = ctx.createOscillator();
+                            const g = ctx.createGain();
+                            osc.type = 'triangle';
+                            osc.frequency.setValueAtTime(freq, t);
+                            g.gain.setValueAtTime(0.001, t);
+                            g.gain.linearRampToValueAtTime(0.032, t + 0.35);
+                            g.gain.exponentialRampToValueAtTime(0.001, t + 2.35);
+                            osc.connect(g);
+                            g.connect(lpFilter);
+                            osc.start(t);
+                            osc.stop(t + 2.4);
+                        });
+
+                        // Bright joyful bell melody + subtle sparkle harmonic
+                        const notes = bgmMelody[chordIdx];
+                        notes.forEach((freq, i) => {
+                            const nt = t + i * 0.4;
+                            const osc = ctx.createOscillator();
+                            const overtone = ctx.createOscillator();
+                            const g = ctx.createGain();
+
+                            osc.type = 'sine';
+                            osc.frequency.setValueAtTime(freq, nt);
+
+                            overtone.type = 'triangle';
+                            overtone.frequency.setValueAtTime(freq * 2, nt);
+
+                            const og = ctx.createGain();
+                            og.gain.setValueAtTime(0.012, nt);
+                            og.gain.exponentialRampToValueAtTime(0.0005, nt + 0.35);
+
+                            g.gain.setValueAtTime(0.001, nt);
+                            g.gain.linearRampToValueAtTime(0.055, nt + 0.03);
+                            g.gain.exponentialRampToValueAtTime(0.001, nt + 0.85);
+
+                            osc.connect(g);
+                            overtone.connect(og);
+                            og.connect(bgmMasterGain);
+                            g.connect(bgmMasterGain);
+
+                            osc.start(nt);
+                            overtone.start(nt);
+                            osc.stop(nt + 0.9);
+                            overtone.stop(nt + 0.4);
+                        });
+
+                        bgmBar++;
+                    } catch (err) {}
+                }
+
+                playBar();
+                bgmInterval = setInterval(playBar, 2400);
+            } catch (e) {}
+        }
+
+        function stopBGM() {
+            try {
+                if (bgmInterval) {
+                    clearInterval(bgmInterval);
+                    bgmInterval = null;
+                }
+                if (audioCtx && bgmMasterGain) {
+                    const now = audioCtx.currentTime;
+                    bgmMasterGain.gain.cancelScheduledValues(now);
+                    bgmMasterGain.gain.setValueAtTime(Math.max(bgmMasterGain.gain.value || 0.5, 0.01), now);
+                    bgmMasterGain.gain.linearRampToValueAtTime(0.001, now + 0.6);
+                }
+            } catch (e) {}
+        }
+
+        document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+            try {
+                soundEnabled = !soundEnabled;
+                document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+                document.getElementById('sound-label').textContent = soundEnabled ? 'সাউন্ড চালু' : 'সাউন্ড বন্ধ';
+                if (!soundEnabled) {
+                    stopBGM();
+                } else {
+                    const step3Active = document.getElementById('step-3').classList.contains('active');
+                    if (step3Active && curtainOpened) startBGM();
+                    else playChimeSound();
+                }
+            } catch (e) {}
+        });
+
+        /* ===================================================
+           2. Center Chubby Cat Popup (~3.2s hold) & Stars
+           =================================================== */
+        let catShowTimer = null;
+        let catHideTimer = null;
+
+        function showCatPopup(message) {
+            try {
+                const popup = document.getElementById('cat-popup');
+                const textEl = document.getElementById('cat-popup-text');
+                if (!popup || !textEl) return;
+                textEl.textContent = message;
+                popup.classList.remove('hop-away');
+                void popup.offsetWidth;
+                popup.classList.add('show');
+
+                if (catShowTimer) clearTimeout(catShowTimer);
+                if (catHideTimer) clearTimeout(catHideTimer);
+
+                // Smoothly hold for ~3.2 seconds so the user can comfortably read & enjoy
+                catShowTimer = setTimeout(() => {
+                    popup.classList.remove('show');
+                    popup.classList.add('hop-away');
+                    catHideTimer = setTimeout(() => {
+                        popup.classList.remove('hop-away');
+                    }, 550);
+                }, 3200);
+            } catch (e) {}
+        }
+
+        function initStars() {
+            try {
+                const container = document.getElementById('stars-container');
+                if (!container) return;
+                container.innerHTML = '';
+                for (let i = 0; i < 65; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    const size = Math.random() * 2.8 + 1;
+                    star.style.width = `${size}px`;
+                    star.style.height = `${size}px`;
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.top = `${Math.random() * 100}%`;
+                    star.style.setProperty('--dur', `${Math.random() * 3 + 2}s`);
+                    star.style.setProperty('--del', `${Math.random() * 3}s`);
+                    container.appendChild(star);
+                }
+            } catch (e) {}
+        }
+
+        /* ===================================================
+           3. Confetti & Fireworks Canvas
+           =================================================== */
+        const fxCanvas = document.getElementById('fx-canvas');
+        const fxCtx = fxCanvas.getContext('2d');
+        let particles = [];
+        let fireworkTimer = null;
+
+        function resizeFxCanvas() {
+            try {
+                fxCanvas.width = window.innerWidth;
+                fxCanvas.height = window.innerHeight;
+            } catch (e) {}
+        }
+        window.addEventListener('resize', resizeFxCanvas);
+        resizeFxCanvas();
+
+        function burstConfetti(x, y, count = 30) {
+            try {
+                const colors = ['#fde047', '#f472b6', '#34d399', '#60a5fa', '#c084fc', '#fb923c', '#ffffff'];
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 6.5 + 2;
+                    particles.push({
+                        x, y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 2.2,
+                        size: Math.random() * 6 + 3,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        alpha: 1,
+                        decay: Math.random() * 0.014 + 0.011
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function animateFX() {
+            try {
+                fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.14;
+                    p.alpha -= p.decay;
+                    if (p.alpha <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                    fxCtx.globalAlpha = p.alpha;
+                    fxCtx.fillStyle = p.color;
+                    fxCtx.beginPath();
+                    fxCtx.arc(p.x, p.y, p.size / 2, 0, Math.PI * 2);
+                    fxCtx.fill();
+                }
+                fxCtx.globalAlpha = 1;
+            } catch (e) {}
+            requestAnimationFrame(animateFX);
+        }
+
+        function startFireworks() {
+            stopFireworks();
+            burstConfetti(window.innerWidth * 0.28, window.innerHeight * 0.3, 42);
+            burstConfetti(window.innerWidth * 0.72, window.innerHeight * 0.28, 42);
+            fireworkTimer = setInterval(() => {
+                const x = Math.random() * (window.innerWidth * 0.8) + window.innerWidth * 0.1;
+                const y = Math.random() * (window.innerHeight * 0.45) + 50;
+                burstConfetti(x, y, 32);
+            }, 1300);
+        }
+
+        function stopFireworks() {
+            if (fireworkTimer) {
+                clearInterval(fireworkTimer);
+                fireworkTimer = null;
+            }
+        }
+
+        /* ===================================================
+           4. Step Navigation
+           =================================================== */
+        function goToStep(stepNum) {
+            try {
+                document.querySelectorAll('.step-screen').forEach(s => s.classList.remove('active'));
+                const target = document.getElementById(`step-${stepNum}`);
+                if (target) {
+                    target.classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+
+                // BGM strictly plays ONLY during Step 3
+                if (stepNum !== 3) {
+                    stopBGM();
+                    stopFireworks();
+                }
+
+                if (stepNum === 4) {
+                    setTimeout(initScratchCards, 120);
+                }
+            } catch (e) {}
+        }
+
+        /* ===================================================
+           5. STEP 1: 4 Balloons (In-Place Floating Wish + Unique Cat)
+           =================================================== */
+        let poppedCount = 0;
+        const balloonCatMsgs = [
+            'বাহ্! প্রথম বেলুনটা ফাটালে! দারুণ শুরু!',
+            'হিহি! আরেকটা ফাটল! আমার তো বেশ মজা লাগছে!',
+            'ওহো! আর মাত্র একটা বাকি, জলদি ফাটাও!',
+            'ইয়েএএ! সবকটা শেষ! এবার কেক কাটার পালা!'
+        ];
+
+        document.querySelectorAll('.balloon-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                try {
+                    if (btn.classList.contains('popped')) return;
+                    const idx = parseInt(btn.getAttribute('data-idx'), 10);
+                    playPopSound();
+
+                    const rect = btn.getBoundingClientRect();
+                    burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+                    btn.classList.add('popped');
+
+                    // Reveal glowing mini-message badge RIGHT IN PLACE
+                    const badge = document.getElementById(`wish-badge-${idx}`);
+                    if (badge) badge.classList.add('active-float');
+
+                    showCatPopup(balloonCatMsgs[idx] || 'দারুণ!');
+                    poppedCount++;
+                    document.getElementById('pop-count').textContent = BN_DIGITS[poppedCount] || poppedCount;
+
+                    if (poppedCount === 4) {
+                        const nextBtn = document.getElementById('step-1-next');
+                        if (nextBtn) {
+                            nextBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+                        }
+                    }
+                } catch (e) {}
+            });
+        });
+
+        /* ===================================================
+           6. STEP 2: Cake & 3 Individual Blowable Candles
+           =================================================== */
+        const blownState = [false, false, false];
+        let blownCount = 0;
+        const candleCatMsgs = [
+            'ফুঁউউউ! প্রথম মোমবাতিটা নিভল!',
+            'শাবাশ! সুন্দর একটা উইশ করে নাও!',
+            'হুররে! সবকটা নিভে গেল, এবার পর্দা সরাও!'
+        ];
+
+        document.querySelectorAll('.candle-group').forEach(group => {
+            group.addEventListener('click', () => {
+                try {
+                    const idx = parseInt(group.getAttribute('data-candle'), 10);
+                    if (blownState[idx]) return;
+                    blownState[idx] = true;
+                    playCandleWhoosh();
+
+                    const flame = group.querySelector('.flame');
+                    const smoke = group.querySelector('.smoke-puff');
+                    if (flame) flame.classList.add('out');
+                    if (smoke) smoke.classList.add('puffing');
+
+                    showCatPopup(candleCatMsgs[blownCount] || 'ফুঁউউউ!');
+                    blownCount++;
+                    document.getElementById('candle-count').textContent = BN_DIGITS[blownCount] || blownCount;
+
+                    if (blownCount === 3) {
+                        playChimeSound();
+                        document.getElementById('cake-status').textContent = 'দারুণ! এবার পর্দা সরাও ✨';
+                        const nextBtn = document.getElementById('step-2-next');
+                        nextBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+                        burstConfetti(window.innerWidth / 2, window.innerHeight * 0.45, 55);
+                    }
+                } catch (e) {}
+            });
+        });
+
+        /* ===================================================
+           7. STEP 3: Velvet Curtains + Fireworks + Rich BGM
+           =================================================== */
+        let curtainOpened = false;
+        const curtainStage = document.getElementById('curtain-stage');
+        const curtainOverlay = document.getElementById('curtain-overlay');
+
+        document.getElementById('open-curtain-btn').addEventListener('click', () => {
+            try {
+                if (curtainOpened) return;
+                curtainOpened = true;
+                playCurtainWhoosh();
+                curtainStage.classList.add('curtain-open');
+                curtainOverlay.classList.add('hidden-overlay');
+                showCatPopup('হ্যাপি নিউ ইয়ার ২০২৭! চারিদিকে শুধু বাজি আর আনন্দ! 🎆');
+                startFireworks();
+                setTimeout(startBGM, 350);
+            } catch (e) {}
+        });
+
+        /* ===================================================
+           8. STEP 4: 4 Interactive Scratch Cards (Unique Cat Msgs)
+           =================================================== */
+        const revealedFlags = [false, false, false, false];
+        const scratchCatMsgs = [
+            'উফ্! প্রথম ছবিটা দেখে তো মন ভালো হয়ে গেল! 😍',
+            'এটা তো দারুণ একটা স্মৃতি! একদম জমে গেছে! ✨',
+            'হা হা! কী কিউট আর ফানি একটা মুহূর্ত! 😆',
+            'ওয়াও! চার নম্বর ছবিটাও একদম সেরা! ❤️'
+        ];
+
+        function buildScratchGrid() {
+            try {
+                const grid = document.getElementById('scratch-grid');
+                grid.innerHTML = '';
+                PHOTO_URLS.forEach((url, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'polaroid-card';
+                    card.innerHTML = `
+                        <div class="scratch-area">
+                            <img src="${url}" alt="স্মৃতি ${idx + 1}" class="w-full h-full object-cover cursor-pointer" onclick="openPhotoModal('${url}')" onerror="this.src='https://placehold.co/400x400/fce7f3/9d174d?text=Photo+${idx + 1}'">
+                            <canvas id="scratch-canvas-${idx}" class="scratch-canvas"></canvas>
+                        </div>
+                        <p class="mt-2 text-slate-700 font-semibold text-xs sm:text-sm">স্মৃতি ${BN_DIGITS[idx + 1]}</p>
+                    `;
+                    grid.appendChild(card);
+                });
+            } catch (e) {}
+        }
+
+        function initScratchCards() {
+            try {
+                PHOTO_URLS.forEach((_, idx) => {
+                    const sc = document.getElementById(`scratch-canvas-${idx}`);
+                    if (!sc || sc.dataset.ready === 'true') return;
+                    sc.dataset.ready = 'true';
+
+                    const rect = sc.parentElement.getBoundingClientRect();
+                    sc.width = Math.max(Math.floor(rect.width), 160);
+                    sc.height = Math.max(Math.floor(rect.height), 160);
+                    const sctx = sc.getContext('2d');
+
+                    // Glittery Silver/Gold Foil Gradient
+                    const grad = sctx.createLinearGradient(0, 0, sc.width, sc.height);
+                    grad.addColorStop(0, '#cbd5e1');
+                    grad.addColorStop(0.35, '#fde68a');
+                    grad.addColorStop(0.7, '#d97706');
+                    grad.addColorStop(1, '#e2e8f0');
+                    sctx.fillStyle = grad;
+                    sctx.fillRect(0, 0, sc.width, sc.height);
+
+                    for (let i = 0; i < 45; i++) {
+                        sctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.65)' : 'rgba(180,83,9,0.22)';
+                        sctx.beginPath();
+                        sctx.arc(Math.random() * sc.width, Math.random() * sc.height, Math.random() * 2.5 + 1, 0, Math.PI * 2);
+                        sctx.fill();
+                    }
+
+                    sctx.fillStyle = '#451a03';
+                    sctx.font = 'bold 16px "Hind Siliguri", sans-serif';
+                    sctx.textAlign = 'center';
+                    sctx.textBaseline = 'middle';
+                    sctx.fillText('এখানে ঘষো ✨', sc.width / 2, sc.height / 2);
+
+                    let drawing = false;
+
+                    function getCoords(e) {
+                        const r = sc.getBoundingClientRect();
+                        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+                        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+                        return {
+                            x: (cx - r.left) * (sc.width / r.width),
+                            y: (cy - r.top) * (sc.height / r.height)
+                        };
+                    }
+
+                    function revealCard() {
+                        if (revealedFlags[idx]) return;
+                        revealedFlags[idx] = true;
+                        sc.classList.add('revealed');
+                        playChimeSound();
+                        showCatPopup(scratchCatMsgs[idx] || 'ওয়াও! দারুণ ছবি!');
+                        const r = sc.getBoundingClientRect();
+                        burstConfetti(r.left + r.width / 2, r.top + r.height / 2, 28);
+                    }
+
+                    function scratchAt(e) {
+                        if (revealedFlags[idx]) return;
+                        try {
+                            const { x, y } = getCoords(e);
+                            sctx.globalCompositeOperation = 'destination-out';
+                            sctx.beginPath();
+                            sctx.arc(x, y, 22, 0, Math.PI * 2);
+                            sctx.fill();
+
+                            const imgData = sctx.getImageData(0, 0, sc.width, sc.height).data;
+                            let clearCount = 0;
+                            const total = imgData.length / 4;
+                            for (let i = 3; i < imgData.length; i += 16) {
+                                if (imgData[i] < 128) clearCount++;
+                            }
+                            if (clearCount / (total / 4) >= 0.4) {
+                                revealCard();
+                            }
+                        } catch (err) {}
+                    }
+
+                    sc.addEventListener('mousedown', (e) => { drawing = true; scratchAt(e); });
+                    sc.addEventListener('mousemove', (e) => { if (drawing) scratchAt(e); });
+                    window.addEventListener('mouseup', () => { drawing = false; });
+
+                    sc.addEventListener('touchstart', (e) => { drawing = true; scratchAt(e); }, { passive: false });
+                    sc.addEventListener('touchmove', (e) => { if (drawing) { e.preventDefault(); scratchAt(e); } }, { passive: false });
+                    window.addEventListener('touchend', () => { drawing = false; });
+                });
+            } catch (e) {}
+        }
+
+        document.getElementById('reveal-all-btn').addEventListener('click', () => {
+            try {
+                PHOTO_URLS.forEach((_, idx) => {
+                    revealedFlags[idx] = true;
+                    const sc = document.getElementById(`scratch-canvas-${idx}`);
+                    if (sc) sc.classList.add('revealed');
+                });
+                playChimeSound();
+                showCatPopup('সব স্মৃতি একসাথে দেখে নিলে! 😍');
+            } catch (e) {}
+        });
+
+        function openPhotoModal(url) {
+            try {
+                document.getElementById('modal-img').src = url;
+                const modal = document.getElementById('photo-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } catch (e) {}
+        }
+
+        function closePhotoModal() {
+            try {
+                const modal = document.getElementById('photo-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            } catch (e) {}
+        }
+
+        /* ===================================================
+           9. Customize Modal & Safe localStorage Persistence
+           =================================================== */
+        function loadSavedCustomizations() {
+            try {
+                const saved = localStorage.getItem('hny2027_custom');
+                if (!saved) return;
+                const data = JSON.parse(saved);
+                if (data.friend) document.getElementById('letter-friend-name').textContent = data.friend;
+                if (data.sender) document.getElementById('letter-sender-name').textContent = data.sender;
+                if (data.letter) document.getElementById('letter-body').textContent = data.letter;
+            } catch (e) {}
+        }
+
+        document.getElementById('open-custom-btn').addEventListener('click', () => {
+            try {
+                document.getElementById('cust-friend').value = document.getElementById('letter-friend-name').textContent;
+                document.getElementById('cust-sender').value = document.getElementById('letter-sender-name').textContent;
+                document.getElementById('cust-letter').value = document.getElementById('letter-body').textContent.trim();
+                const modal = document.getElementById('custom-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } catch (e) {}
+        });
+
+        function closeCustomModal() {
+            try {
+                const modal = document.getElementById('custom-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            } catch (e) {}
+        }
+
+        function saveCustomizations() {
+            try {
+                const friend = document.getElementById('cust-friend').value.trim() || 'বন্ধু';
+                const sender = document.getElementById('cust-sender').value.trim() || 'তোর প্রিয় বন্ধু 😊';
+                const letter = document.getElementById('cust-letter').value.trim() || 'শুভ নববর্ষ ২০২৭!';
+
+                document.getElementById('letter-friend-name').textContent = friend;
+                document.getElementById('letter-sender-name').textContent = sender;
+                document.getElementById('letter-body').textContent = letter;
+
+                try {
+                    localStorage.setItem('hny2027_custom', JSON.stringify({ friend, sender, letter }));
+                } catch (storageErr) {}
+
+                closeCustomModal();
+                showCatPopup('সেভ হয়ে গেছে! ✨');
+            } catch (e) {}
+        }
+
+        /* ===================================================
+           10. Replay All
+           =================================================== */
+        function replayAll() {
+            try {
+                stopBGM();
+                stopFireworks();
+
+                poppedCount = 0;
+                document.getElementById('pop-count').textContent = '০';
+                document.querySelectorAll('.balloon-btn').forEach(b => b.classList.remove('popped'));
+                document.querySelectorAll('.mini-wish-badge').forEach(w => w.classList.remove('active-float'));
+                document.getElementById('step-1-next').classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+
+                for (let i = 0; i < 3; i++) blownState[i] = false;
+                blownCount = 0;
+                document.getElementById('candle-count').textContent = '০';
+                document.getElementById('cake-status').textContent = 'একটি একটি করে ৩টি মোমবাতি নেভাও (০ / ৩)';
+                document.querySelectorAll('.flame').forEach(f => f.classList.remove('out'));
+                document.querySelectorAll('.smoke-puff').forEach(s => s.classList.remove('puffing'));
+                document.getElementById('step-2-next').classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+
+                curtainOpened = false;
+                curtainStage.classList.remove('curtain-open');
+                curtainOverlay.classList.remove('hidden-overlay');
+
+                for (let i = 0; i < 4; i++) revealedFlags[i] = false;
+                buildScratchGrid();
+                goToStep(1);
+            } catch (e) {}
+        }
+
+        /* ===================================================
+           11. App Boot
+           =================================================== */
+        window.onload = function() {
+            try {
+                initStars();
+                buildScratchGrid();
+                loadSavedCustomizations();
+                animateFX();
+            } catch (e) {}
+        };
+    </script>
+</body>
+</html>
+```
